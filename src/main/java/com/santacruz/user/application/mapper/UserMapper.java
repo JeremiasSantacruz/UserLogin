@@ -14,7 +14,7 @@ public class UserMapper {
 
     public static User toUser(SignUpDto signUpDto, String encodedPassword, String token) {
         List<Phones> phones;
-        if (signUpDto.getPhones().isEmpty()) {
+        if (signUpDto.getPhones() == null || signUpDto.getPhones().isEmpty()) {
             phones = null;
         } else {
             phones = signUpDto.getPhones().stream().map(PhonesMapper::toPhone).collect(Collectors.toList());
